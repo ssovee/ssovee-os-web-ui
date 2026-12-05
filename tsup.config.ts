@@ -24,9 +24,11 @@ export default defineConfig({
     "@phosphor-icons/react",
     "@tiptap/react",
     "@tiptap/starter-kit",
+    "@ui-sdk/core",
+    "@ui-sdk/react",
   ],
   noExternal: ["officeparser", "react-pdf", "pdfjs-dist"],
   outDir: "dist",
   splitting: false,
-  treeshake: true,
+  treeshake: false,
 });

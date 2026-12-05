@@ -9,7 +9,7 @@ export interface SelectOption {
   disabled?: boolean;
 }
 
-export interface SelectProps extends Omit<React.SelectHTMLAttributes<HTMLSelectElement>, 'onChange' | 'size'> {
+export interface SelectProps extends Omit<React.SelectHTMLAttributes<HTMLSelectElement>, "onChange" | "size"> {
   options: SelectOption[];
   variant?: "default" | "filled" | "outline";
   size?: "sm" | "md" | "lg";
@@ -39,18 +39,22 @@ const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
     },
     ref
   ) => {
-    const baseClasses = "transition-all duration-200 focus:outline-none appearance-none cursor-pointer rounded-[6px]";
-    
+    const baseClasses =
+      "transition-all duration-200 focus:outline-none appearance-none cursor-pointer rounded-[12px]";
+
     const variantClasses = {
-      default: "bg-primary border border-surface-1 focus:border-brand-color focus:ring-1 focus:ring-brand-color/50",
-      filled: "bg-surface-4 border border-surface-4 focus:border-brand-color focus:ring-1 focus:ring-brand-color/50",
-      outline: "bg-transparent border border-surface-1 focus:border-brand-color focus:ring-1 focus:ring-brand-color/50",
+      default:
+        "liquid-glass-control focus:border-brand-color focus:ring-2 focus:ring-brand-color/25",
+      filled:
+        "bg-surface-4/85 backdrop-blur-lg border border-white/60 dark:border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] focus:border-brand-color focus:ring-2 focus:ring-brand-color/25",
+      outline:
+        "bg-white/20 dark:bg-white/[0.04] backdrop-blur-md border border-black/12 dark:border-white/18 focus:border-brand-color focus:ring-2 focus:ring-brand-color/25",
     };
 
     const sizeClasses = {
-      sm: "h-8 px-2 text-sm",
-      md: "h-10 px-3 text-base",
-      lg: "h-12 px-4 text-lg",
+      sm: "h-8 px-2.5 text-sm",
+      md: "h-10 px-3.5 text-sm",
+      lg: "h-12 px-4 text-base",
     };
 
     const widthClasses = fullWidth ? "w-full" : "";
@@ -62,11 +66,11 @@ const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
     return (
       <div className={cn("flex flex-col", fullWidth && "w-full")}>
         {label && (
-          <label className="text-sm font-medium text-neutral-500 dark:text-white mb-1">
+          <label className="text-sm font-medium text-neutral-500 dark:text-white mb-1.5">
             {label}
           </label>
         )}
-        
+
         <div className="relative">
           <select
             ref={ref}
@@ -75,8 +79,8 @@ const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
               variantClasses[variant],
               sizeClasses[size],
               widthClasses,
-              "pr-10 text-neutral-900 bg-white placeholder:text-neutral-900 dark:text-white dark:bg-slate-900 dark:placeholder:text-white",
-              error && "border-red-500 focus:border-red-500 focus:ring-red-500/50",
+              "pr-10 text-neutral-600 dark:text-white",
+              error && "border-red-500 focus:border-red-500 focus:ring-red-500/30",
               className
             )}
             value={value}
@@ -98,20 +102,24 @@ const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
               </option>
             ))}
           </select>
-          
+
           <CaretDownIcon
             size={16}
-            className="absolute right-3 top-1/2 transform -translate-y-1/2 text-neutral-400 pointer-events-none"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 pointer-events-none"
           />
         </div>
-        
+
         {(error || helperText) && (
           <div className="mt-1">
             {error && (
-              <Typography variant="p" className="text-xs text-red-500">{error}</Typography>
+              <Typography variant="p" className="text-xs text-red-500">
+                {error}
+              </Typography>
             )}
             {helperText && !error && (
-              <Typography variant="p" className="text-xs text-neutral-400">{helperText}</Typography>
+              <Typography variant="p" className="text-xs text-neutral-400">
+                {helperText}
+              </Typography>
             )}
           </div>
         )}

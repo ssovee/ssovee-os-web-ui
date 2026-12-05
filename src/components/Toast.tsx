@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { cn } from "../utils/helpers";
 import { CheckCircleIcon, InfoIcon, WarningIcon, XIcon } from "@phosphor-icons/react";
 import Typography from "./Typography";
+import { GlassLayer, type GlassOptics } from "./liquid-glass/glass-layer";
 
 export interface ToastProps {
   heading?: string;
@@ -14,6 +15,30 @@ export interface ToastProps {
   showCloseButton?: boolean;
   className?: string;
 }
+
+const TOAST_OPTICS: GlassOptics = {
+  bendMode: "radial",
+  borderColor: "#ffffff",
+  borderAlpha: 0.45,
+  borderWidth: 0.6,
+  frostMix: 0.9,
+  frostEdge: 1.15,
+  saturation: 1.55,
+  refraction: 1,
+  bendDepth: 0.7,
+  bendCurve: 12,
+  dispersion: 0,
+  magnify: 0,
+  light: 0,
+  cursorLight: false,
+  shadow: 0,
+  dark: {
+    tintColor: "#14161e",
+    tint: 0.68,
+    borderColor: "#ffffff",
+    borderAlpha: 0.25,
+  },
+};
 
 const Toast: React.FC<ToastProps> = ({
   heading,
@@ -52,30 +77,28 @@ const Toast: React.FC<ToastProps> = ({
   const getIcon = () => {
     switch (type) {
       case "error":
-        return <WarningIcon size={20} className="text-red-500" />;
+        return <WarningIcon size={20} className="text-red-500" weight="fill" />;
       case "success":
-        return <CheckCircleIcon size={20} className="text-green-500" />;
+        return <CheckCircleIcon size={20} className="text-emerald-500" weight="fill" />;
       case "warning":
-        return <WarningIcon size={20} className="text-yellow-500" />;
+        return <WarningIcon size={20} className="text-amber-500" weight="fill" />;
       case "info":
-        return <InfoIcon size={20} className="text-blue-500" />;
       default:
-        return <InfoIcon size={20} className="text-blue-500" />;
+        return <InfoIcon size={20} className="text-sky-500" weight="fill" />;
     }
   };
 
   const getTypeClasses = () => {
     switch (type) {
       case "error":
-        return "border-l-red-500 bg-red-50";
+        return "ring-1 ring-red-500/35 bg-red-500/10 dark:bg-red-500/18";
       case "success":
-        return "border-l-green-500 bg-green-50";
+        return "ring-1 ring-emerald-500/35 bg-emerald-500/10 dark:bg-emerald-500/18";
       case "warning":
-        return "border-l-yellow-500 bg-yellow-50 dark:text-[#121316]";
+        return "ring-1 ring-amber-500/35 bg-amber-500/12 dark:bg-amber-500/18";
       case "info":
-        return "border-l-blue-500 bg-blue-50";
       default:
-        return "border-l-blue-500 bg-blue-50";
+        return "ring-1 ring-sky-500/35 bg-sky-500/10 dark:bg-sky-500/18";
     }
   };
 
@@ -90,9 +113,9 @@ const Toast: React.FC<ToastProps> = ({
       case "bottom-right":
         return "bottom-4 right-4";
       case "top-center":
-        return "top-4 left-1/2 transform -translate-x-1/2";
+        return "top-4 left-1/2 -translate-x-1/2";
       case "bottom-center":
-        return "bottom-4 left-1/2 transform -translate-x-1/2";
+        return "bottom-4 left-1/2 -translate-x-1/2";
       default:
         return "bottom-4 left-4";
     }
@@ -105,60 +128,57 @@ const Toast: React.FC<ToastProps> = ({
 
   return (
     <div
+      data-glass-skip=""
       className={cn(
-        "fixed z-50 transform transition-all duration-300",
+        "fixed z-50 transform transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
         getPositionClasses(),
-        isShowing ? "translate-x-0 opacity-100" : "-translate-x-full opacity-0"
+        isShowing ? "translate-y-0 scale-100 opacity-100" : "translate-y-2 scale-95 opacity-0"
       )}
     >
       <div
+        data-glass-host=""
+        data-glass-skip=""
         className={cn(
-          "w-80 max-w-sm bg-secondary rounded-[6px] shadow-lg border-l-4 p-4",
+          "relative isolate w-80 max-w-sm liquid-glass-panel rounded-[20px] p-4",
           getTypeClasses(),
           className
         )}
       >
-        <div className="flex items-start gap-3">
-          {/* Icon */}
-          <div className="flex-shrink-0 mt-0.5">
-            {getIcon()}
-          </div>
+        <GlassLayer
+          material="clear"
+          tint={0.68}
+          blur={10}
+          swell={false}
+          optics={TOAST_OPTICS}
+        />
+        <div className="relative z-10 flex items-start gap-3">
+          <div className="flex-shrink-0 mt-0.5">{getIcon()}</div>
 
-          {/* Content */}
           <div className="flex-1 min-w-0">
             {heading && (
               <Typography
                 variant="h4"
-                className={cn(
-                  "text-sm font-medium mb-1",
-                  type === "warning"
-                    ? "text-neutral-700 dark:text-[#121316]"
-                    : "text-neutral-700"
-                )}
+                className="text-sm font-semibold mb-0.5 text-neutral-700 dark:text-white"
               >
                 {heading}
               </Typography>
             )}
             <Typography
               variant="p"
-              className={cn(
-                "text-sm leading-relaxed",
-                type === "warning"
-                  ? "text-neutral-600 dark:text-[#121316]"
-                  : "text-neutral-600"
-              )}
+              className="text-sm leading-relaxed text-neutral-600 dark:text-neutral-200"
             >
               {message}
             </Typography>
           </div>
 
-          {/* Close Button */}
           {showCloseButton && (
             <button
+              type="button"
               onClick={handleClose}
-              className="flex-shrink-0 ml-2 text-neutral-400 hover:text-neutral-600 transition-colors"
+              aria-label="Close notification"
+              className="flex-shrink-0 ml-1 rounded-full p-1 text-neutral-400 hover:bg-black/5 dark:hover:bg-white/10 hover:text-neutral-600 dark:hover:text-white transition-colors cursor-pointer"
             >
-              <XIcon size={16} />
+              <XIcon size={15} />
             </button>
           )}
         </div>

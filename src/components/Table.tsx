@@ -1,28 +1,34 @@
-import { cn } from "../utils/helpers"
-import * as React from "react"
-
+import { cn } from "../utils/helpers";
+import * as React from "react";
 
 const Table = React.forwardRef<
   HTMLTableElement,
   React.HTMLAttributes<HTMLTableElement>
 >(({ className, ...props }, ref) => (
-  <div className="relative w-full overflow-auto">
+  <div className="relative w-full overflow-auto rounded-[14px] liquid-glass-surface">
     <table
       ref={ref}
       className={cn("w-full caption-bottom text-[13px]", className)}
       {...props}
     />
   </div>
-))
-Table.displayName = "Table"
+));
+Table.displayName = "Table";
 
 const TableHeader = React.forwardRef<
   HTMLTableSectionElement,
   React.HTMLAttributes<HTMLTableSectionElement>
 >(({ className, ...props }, ref) => (
-  <thead ref={ref} className={cn("[&_tr]:border-b text-neutral-400 bg-surface-2", className)} {...props} />
-))
-TableHeader.displayName = "TableHeader"
+  <thead
+    ref={ref}
+    className={cn(
+      "[&_tr]:border-b [&_tr]:border-black/6 dark:[&_tr]:border-white/10 text-neutral-500 dark:text-neutral-200 bg-white/40 dark:bg-white/[0.06] backdrop-blur-md",
+      className
+    )}
+    {...props}
+  />
+));
+TableHeader.displayName = "TableHeader";
 
 const TableBody = React.forwardRef<
   HTMLTableSectionElement,
@@ -30,11 +36,11 @@ const TableBody = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <tbody
     ref={ref}
-    className={cn("[&_tr:last-child]:border-0 text-neutral-300", className)}
+    className={cn("[&_tr:last-child]:border-0 text-neutral-500 dark:text-neutral-200", className)}
     {...props}
   />
-))
-TableBody.displayName = "TableBody"
+));
+TableBody.displayName = "TableBody";
 
 const TableFooter = React.forwardRef<
   HTMLTableSectionElement,
@@ -43,13 +49,13 @@ const TableFooter = React.forwardRef<
   <tfoot
     ref={ref}
     className={cn(
-      "border-t bg-muted/50 font-medium [&>tr]:last:border-b-0",
+      "border-t border-black/6 dark:border-white/10 bg-white/30 dark:bg-white/[0.04] font-medium [&>tr]:last:border-b-0",
       className
     )}
     {...props}
   />
-))
-TableFooter.displayName = "TableFooter"
+));
+TableFooter.displayName = "TableFooter";
 
 const TableRow = React.forwardRef<
   HTMLTableRowElement,
@@ -62,15 +68,15 @@ const TableRow = React.forwardRef<
       ref={ref}
       onClick={onClick}
       className={cn(
-        "border-t border-surface-1 group hover:bg-surface-4 hover:text-neutral-500",
+        "border-t border-black/5 dark:border-white/8 group hover:bg-white/45 dark:hover:bg-white/[0.08] transition-colors",
         isInteractive ? "cursor-pointer" : "cursor-default",
         className
       )}
       {...props}
     />
   );
-})
-TableRow.displayName = "TableRow"
+});
+TableRow.displayName = "TableRow";
 
 const TableHead = React.forwardRef<
   HTMLTableCellElement,
@@ -78,26 +84,19 @@ const TableHead = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <th
     ref={ref}
-    className={cn(
-      "py-[4px] px-[8px] font-medium",
-      className
-    )}
+    className={cn("py-2 px-3 font-semibold text-left", className)}
     {...props}
   />
-))
-TableHead.displayName = "TableHead"
+));
+TableHead.displayName = "TableHead";
 
 const TableCell = React.forwardRef<
   HTMLTableCellElement,
   React.TdHTMLAttributes<HTMLTableCellElement>
 >(({ className, ...props }, ref) => (
-  <td
-    ref={ref}
-    className={cn("py-[6px] px-[8px]", className)}
-    {...props}
-  />
-))
-TableCell.displayName = "TableCell"
+  <td ref={ref} className={cn("py-2 px-3", className)} {...props} />
+));
+TableCell.displayName = "TableCell";
 
 const TableCaption = React.forwardRef<
   HTMLTableCaptionElement,
@@ -105,11 +104,11 @@ const TableCaption = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <caption
     ref={ref}
-    className={cn("mt-4 text-sm text-muted-foreground", className)}
+    className={cn("mt-3 text-sm text-neutral-400", className)}
     {...props}
   />
-))
-TableCaption.displayName = "TableCaption"
+));
+TableCaption.displayName = "TableCaption";
 
 export {
   Table,
@@ -120,4 +119,4 @@ export {
   TableRow,
   TableCell,
   TableCaption,
-}
+};

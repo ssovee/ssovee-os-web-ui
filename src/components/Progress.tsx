@@ -2,7 +2,7 @@ import React from "react";
 import { cn } from "../utils/helpers";
 
 export interface ProgressProps {
-  value: number; // 0-100
+  value: number;
   max?: number;
   variant?: "default" | "success" | "warning" | "danger";
   size?: "sm" | "md" | "lg";
@@ -23,16 +23,16 @@ const Progress: React.FC<ProgressProps> = ({
   const percentage = Math.min(Math.max((value / max) * 100, 0), 100);
 
   const variantClasses = {
-    default: "bg-brand-color",
-    success: "bg-green-500",
-    warning: "bg-yellow-500",
-    danger: "bg-red-500",
+    default: "bg-brand-color shadow-[inset_0_1px_0_rgba(255,255,255,0.45)]",
+    success: "bg-emerald-500 shadow-[inset_0_1px_0_rgba(255,255,255,0.45)]",
+    warning: "bg-amber-500 shadow-[inset_0_1px_0_rgba(255,255,255,0.45)]",
+    danger: "bg-red-500 shadow-[inset_0_1px_0_rgba(255,255,255,0.45)]",
   };
 
   const sizeClasses = {
-    sm: "h-1",
-    md: "h-2",
-    lg: "h-3",
+    sm: "h-1.5",
+    md: "h-2.5",
+    lg: "h-3.5",
   };
 
   const labelSizeClasses = {
@@ -43,17 +43,17 @@ const Progress: React.FC<ProgressProps> = ({
 
   return (
     <div className={cn("w-full", className)}>
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2.5">
         <div className="flex-1">
           <div
             className={cn(
-              "w-full bg-surface-3 rounded-[6px] overflow-hidden",
+              "w-full liquid-glass-control rounded-full overflow-hidden",
               sizeClasses[size]
             )}
           >
             <div
               className={cn(
-                "h-full rounded-[6px] transition-all duration-300",
+                "h-full rounded-full transition-all duration-300",
                 variantClasses[variant],
                 animated && "animate-pulse"
               )}
@@ -62,7 +62,7 @@ const Progress: React.FC<ProgressProps> = ({
           </div>
         </div>
         {showLabel && (
-          <span className={cn("text-neutral-400 font-medium", labelSizeClasses[size])}>
+          <span className={cn("text-neutral-500 dark:text-neutral-200 font-medium", labelSizeClasses[size])}>
             {Math.round(percentage)}%
           </span>
         )}

@@ -1,12 +1,12 @@
 import React, { useState } from "react";
 import { CaretUpIcon, CaretDownIcon } from "@phosphor-icons/react";
 
-interface AccordionItem {
+export interface AccordionItem {
   title: string;
   content: React.ReactNode;
 }
 
-interface AccordionProps {
+export interface AccordionProps {
   items: AccordionItem[];
   active?: number;
 }
@@ -19,30 +19,31 @@ const Accordion: React.FC<AccordionProps> = ({ items, active = -1 }) => {
   };
 
   return (
-    <div className="w-full space-y-[12px]">
+    <div className="w-full space-y-2.5">
       {items.map((item, index) => (
         <div
           key={index}
-          className="border border-surface-1 mx-[10px] rounded-[6px]"
+          className="liquid-glass-surface mx-[10px] rounded-[14px] overflow-hidden transition-all duration-200"
         >
           <button
+            type="button"
             onClick={() => toggleAccordion(index)}
-            className="w-full text-left px-[12px] py-[10px] bg-surface-4 flex justify-between items-center focus:outline-none"
+            className="w-full text-left px-3.5 py-2.5 bg-white/35 dark:bg-white/[0.04] hover:bg-white/50 dark:hover:bg-white/[0.08] flex justify-between items-center focus:outline-none transition-colors cursor-pointer"
           >
-            <span className="font-medium text-neutral-400 text-[13px]">
+            <span className="font-medium text-neutral-500 dark:text-neutral-100 text-[13px]">
               {item.title}
             </span>
-            <span className="flex flex-row gap-[16px]">
+            <span className="flex flex-row gap-[16px] text-neutral-400">
               {activeIndex === index ? (
-                <CaretUpIcon size={18} />
+                <CaretUpIcon size={16} />
               ) : (
-                <CaretDownIcon size={18} />
+                <CaretDownIcon size={16} />
               )}
             </span>
           </button>
           <div
             className={`overflow-hidden transition-all duration-300 ${
-              activeIndex === index ? "px-[12px] py-[12px]" : "max-h-0"
+              activeIndex === index ? "px-3.5 py-3 border-t border-black/5 dark:border-white/10" : "max-h-0"
             }`}
           >
             {item.content}

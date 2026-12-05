@@ -66,7 +66,6 @@ const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
     const handleClear = useCallback(() => {
       setSearchValue("");
       onSearch?.("");
-      // Create a synthetic event for onChange
       const syntheticEvent = {
         target: { value: "" },
       } as React.ChangeEvent<HTMLInputElement>;
@@ -106,24 +105,28 @@ const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
       ? `${placeholder} (${formatKeys(getShortcutByCommand("focus_search"))})`
       : placeholder;
 
-    const baseClasses = "transition-all duration-200 focus:outline-none rounded-[6px]";
+    const baseClasses =
+      "transition-all duration-200 focus:outline-none rounded-full";
 
     const variantClasses = {
-      default: "bg-primary input-text-default border border-surface-1 focus:border-brand-color focus:ring-1 focus:ring-brand-color/50 placeholder-light placeholder-default",
-      filled: "bg-surface-4 input-text-filled border border-surface-4 focus:border-brand-color focus:ring-1 focus:ring-brand-color/50 placeholder-light placeholder-filled",
-      outline: "bg-transparent input-text-outline border border-surface-1 focus:border-brand-color focus:ring-1 focus:ring-brand-color/50 placeholder-light placeholder-outline",
+      default:
+        "liquid-glass-control input-text-default focus:border-brand-color focus:ring-2 focus:ring-brand-color/25 placeholder-light placeholder-default",
+      filled:
+        "bg-surface-4/85 backdrop-blur-lg input-text-filled border border-white/60 dark:border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] focus:border-brand-color focus:ring-2 focus:ring-brand-color/25 placeholder-light placeholder-filled",
+      outline:
+        "bg-white/20 dark:bg-white/[0.04] backdrop-blur-md input-text-outline border border-black/12 dark:border-white/18 focus:border-brand-color focus:ring-2 focus:ring-brand-color/25 placeholder-light placeholder-outline",
     };
 
     const sizeClasses = {
       sm: "h-8 text-sm leading-tight",
-      md: "h-10 text-base leading-tight",
-      lg: "h-12 text-lg leading-tight",
+      md: "h-10 text-sm leading-tight",
+      lg: "h-12 text-base leading-tight",
     };
 
     const iconSizeClasses = {
       sm: "w-4 h-4",
-      md: "w-5 h-5",
-      lg: "w-6 h-6",
+      md: "w-4.5 h-4.5",
+      lg: "w-5 h-5",
     };
 
     const iconPixelSizes = {
@@ -133,20 +136,19 @@ const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
     };
 
     const iconPositionClasses = {
-      sm: "left-2.5",
-      md: "left-3",
-      lg: "left-3.5",
+      sm: "left-3",
+      md: "left-3.5",
+      lg: "left-4",
     };
 
     const inputPaddings = {
-      sm: { left: "2.25rem", right: "0.5rem" },
-      md: { left: "2.75rem", right: "0.75rem" },
-      lg: { left: "3rem", right: "1rem" },
+      sm: { left: "2.25rem", right: "0.75rem" },
+      md: { left: "2.65rem", right: "0.9rem" },
+      lg: { left: "3rem", right: "1.1rem" },
     };
 
     return (
       <div className="relative w-full min-w-0">
-        {/* Search Icon */}
         <div
           className={cn(
             "pointer-events-none absolute top-1/2 z-10 -translate-y-1/2 text-neutral-400",
@@ -192,11 +194,10 @@ const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
           {...props}
         />
 
-        {/* Clear Button */}
         {showClearButton && searchValue && (
           <button
             onClick={handleClear}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-600 transition-colors"
+            className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-0.5 text-neutral-400 hover:bg-black/5 dark:hover:bg-white/10 hover:text-neutral-600 dark:hover:text-white transition-colors"
             aria-label="Clear search"
             type="button"
           >

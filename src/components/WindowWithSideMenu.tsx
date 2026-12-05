@@ -324,14 +324,14 @@ const WindowWithSideMenu: React.FC<WindowWithSideMenuProps> = ({
   return (
     <div
       ref={windowRef}
-      className="flex rounded-[10px] overflow-hidden window-drop-shadow "
+      className="flex rounded-[18px] overflow-hidden window-drop-shadow border border-white/55 dark:border-white/15"
       style={{
         width: `${state.windowSize.width}px`,
         height: `${state.windowSize.height}px`,
         transform: state.isMaximized
           ? undefined
           : `translate(${state.position.x}px, ${state.position.y - 37}px)`,
-        overflow: state.isMinimized ? "hidden" : "auto",
+        overflow: state.isMinimized ? "hidden" : "hidden",
         position: "absolute",
         minWidth: `${state.defaultSize.width}px`,
         minHeight: `${state.defaultSize.height}px`,
@@ -340,7 +340,7 @@ const WindowWithSideMenu: React.FC<WindowWithSideMenuProps> = ({
     >
       {/* Sidebar - fixed width */}
       <div
-        className="bg-primary flex flex-col"
+        className="bg-primary backdrop-blur-2xl flex flex-col border-r border-black/6 dark:border-white/10"
         style={{
           width: `${SIDEBAR_WIDTH}px`,
           minWidth: `${SIDEBAR_WIDTH}px`,
@@ -354,7 +354,7 @@ const WindowWithSideMenu: React.FC<WindowWithSideMenuProps> = ({
           style={{ cursor: state.isMaximized ? "default" : "move" }}
         >
           <button
-            className="w-[12px] h-[12px] bg-[#FF6157] rounded-full"
+            className="w-[12px] h-[12px] bg-[#FF6157] rounded-full shadow-[inset_0_1px_1px_rgba(255,255,255,0.45),0_0_0_0.5px_rgba(0,0,0,0.12)] transition-transform hover:scale-110 cursor-pointer"
             onClick={() => {
               if (app?.callback) {
                 app?.callback("CLOSE_APP");
@@ -366,7 +366,7 @@ const WindowWithSideMenu: React.FC<WindowWithSideMenuProps> = ({
           />
 
           <button
-            className="w-[12px] h-[12px] bg-[#FFC12F] rounded-full"
+            className="w-[12px] h-[12px] bg-[#FFC12F] rounded-full shadow-[inset_0_1px_1px_rgba(255,255,255,0.45),0_0_0_0.5px_rgba(0,0,0,0.12)] transition-transform hover:scale-110 cursor-pointer"
             onClick={() => {
               dispatch({
                 type: "TOGGLE_MINIMIZE",
@@ -386,7 +386,7 @@ const WindowWithSideMenu: React.FC<WindowWithSideMenuProps> = ({
           />
           {isResizable && app.windowSize.isAppWindowResizing && (
             <button
-              className="w-[12px] h-[12px] bg-[#2ACB42] rounded-full"
+              className="w-[12px] h-[12px] bg-[#2ACB42] rounded-full shadow-[inset_0_1px_1px_rgba(255,255,255,0.45),0_0_0_0.5px_rgba(0,0,0,0.12)] transition-transform hover:scale-110 cursor-pointer"
               onClick={() => {
                 dispatch({
                   type: "TOGGLE_MAXIMIZE",
@@ -413,10 +413,10 @@ const WindowWithSideMenu: React.FC<WindowWithSideMenuProps> = ({
         {actionButtons !== undefined && (
           <div className="px-[12px] mt-[18px]">
             <Button
-              variant="outline"
+              variant="secondary"
+              size="sm"
               fullWidth
               onClick={actionButtons.onClick}
-              className="!bg-surface-3"
             >
               + {actionButtons.title}
             </Button>
@@ -424,15 +424,15 @@ const WindowWithSideMenu: React.FC<WindowWithSideMenuProps> = ({
         )}
         {/* Menu */}
         {menu && (
-          <div className="mt-[15px]  flex flex-col  text-[13px]">
+          <div className="mt-[15px] flex flex-col gap-0.5 text-[13px]">
             {/* Dashboard */}
             {menu?.items.map((item, index) => (
               <button
                 className={`${
                   item.isActive
-                    ? "bg-brand-color text-white"
-                    : "text-neutral-500"
-                } px-[10px] mx-2 flex items-center gap-[8px] rounded-[6px] h-[30px] text-neutral-400 cursor-pointer transition-all duration-200`}
+                    ? "bg-brand-color/90 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_4px_12px_rgba(0,122,255,0.28)]"
+                    : "text-neutral-500 dark:text-neutral-300 hover:bg-black/5 dark:hover:bg-white/10"
+                } px-[10px] mx-2 flex items-center gap-[8px] rounded-[10px] h-[32px] cursor-pointer transition-all duration-200`}
                 onClick={item.onClick}
                 key={index}
               >
@@ -446,7 +446,7 @@ const WindowWithSideMenu: React.FC<WindowWithSideMenuProps> = ({
 
       {/* Main Content */}
       <div
-        className="flex-1 bg-secondary flex flex-col"
+        className="flex-1 bg-secondary backdrop-blur-2xl flex flex-col"
         style={{
           minWidth: 0,
           width: `calc(100% - ${SIDEBAR_WIDTH}px)`,
@@ -454,7 +454,7 @@ const WindowWithSideMenu: React.FC<WindowWithSideMenuProps> = ({
       >
         {/* Top Bar - draggable */}
         <div
-          className="h-min-[50px] py-2 flex flex-col border-b border-b-surface-1 border-b-[0.5px] justify-center text-[13px] mx-[12px] select-none"
+          className="h-min-[50px] py-2 flex flex-col border-b border-black/6 dark:border-white/10 justify-center text-[13px] px-[16px] select-none"
           onMouseDown={handleMouseDown}
           style={{
             userSelect: "none",

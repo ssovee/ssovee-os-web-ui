@@ -15,3 +15,8 @@ if (!window.matchMedia) {
     }),
   });
 }
+
+if (typeof Element !== "undefined") {
+  Element.prototype.setPointerCapture ??= () => undefined;
+  Element.prototype.releasePointerCapture ??= () => undefined;
+}

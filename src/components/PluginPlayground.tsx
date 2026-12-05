@@ -8,6 +8,7 @@ import {
   useState,
 } from "react";
 import type { AppInterface } from "@/types/appsList";
+import { GlassLayer } from "./liquid-glass/glass-layer";
 import type {
   PluginAPI,
   PluginComponentProps,
@@ -128,10 +129,16 @@ export default function PluginPlayground({
   useEffect(() => {
     if (typeof window === "undefined") return;
 
-    const storedTheme = window.localStorage.getItem("plugin-playground-theme");
-    const prefersDark = window.matchMedia(
-      "(prefers-color-scheme: dark)",
-    ).matches;
+    let storedTheme: string | null = null;
+    try {
+      storedTheme = window.localStorage?.getItem?.("plugin-playground-theme") ?? null;
+    } catch {
+      storedTheme = null;
+    }
+    const prefersDark =
+      typeof window.matchMedia === "function"
+        ? window.matchMedia("(prefers-color-scheme: dark)").matches
+        : false;
     const shouldUseDark = storedTheme ? storedTheme === "dark" : prefersDark;
     setIsNightMode(shouldUseDark);
   }, []);
@@ -140,10 +147,14 @@ export default function PluginPlayground({
     if (typeof document === "undefined") return;
 
     document.documentElement.classList.toggle("dark", isNightMode);
-    window.localStorage.setItem(
-      "plugin-playground-theme",
-      isNightMode ? "dark" : "light",
-    );
+    try {
+      window.localStorage?.setItem?.(
+        "plugin-playground-theme",
+        isNightMode ? "dark" : "light",
+      );
+    } catch {
+      // Ignore storage access errors in restricted environments
+    }
   }, [isNightMode]);
 
   const title = metadata.title ?? metadata.name ?? "Plugin Playground";
@@ -256,10 +267,12 @@ export default function PluginPlayground({
     >
       <button
         aria-pressed={isNightMode}
-        className="absolute left-4 top-4 z-40 rounded-full border border-white/30 bg-white/75 px-3 py-2 text-xs font-medium text-slate-900 shadow-lg shadow-black/20 backdrop-blur-md transition-all duration-200 dark:border-slate-700/60 dark:bg-slate-900/70 dark:text-slate-100 dark:shadow-slate-950/40"
+        data-glass-host=""
+        className="absolute left-4 top-4 z-40 rounded-full liquid-glass-pill px-3.5 py-2 text-xs font-medium text-slate-900 transition-all duration-200 dark:text-slate-100 cursor-pointer"
         onClick={() => setIsNightMode((prev) => !prev)}
         type="button"
       >
+        <GlassLayer material="clear" tint={0.62} blur={6} pull={false} />
         {isNightMode ? "☀️ Light Mood" : "🌙 Night Mood"}
       </button>
 
@@ -267,10 +280,12 @@ export default function PluginPlayground({
 
       {isClosed || isMinimized ? (
         <button
-          className="absolute bottom-6 left-1/2 z-40 -translate-x-1/2 rounded-full border border-white/30 bg-black/55 px-4 py-2 text-xs text-white backdrop-blur-md transition-colors duration-200 dark:border-white/20 dark:bg-slate-950/70 dark:text-slate-100"
+          data-glass-host=""
+          className="absolute bottom-6 left-1/2 z-40 -translate-x-1/2 rounded-full liquid-glass-pill px-4 py-2 text-xs font-medium text-slate-900 dark:text-slate-100 transition-colors duration-200 cursor-pointer"
           onClick={restoreWindow}
           type="button"
         >
+          <GlassLayer material="clear" tint={0.62} blur={6} pull={false} />
           {isClosed ? `Reopen ${title}` : `Restore ${title}`}
         </button>
       ) : null}

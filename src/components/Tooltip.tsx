@@ -32,17 +32,17 @@ const Tooltip: React.FC<TooltipProps> = ({
   };
 
   const positionClasses = {
-    top: "bottom-full left-1/2 transform -translate-x-1/2 mb-2",
-    bottom: "top-full left-1/2 transform -translate-x-1/2 mt-2",
-    left: "right-full top-1/2 transform -translate-y-1/2 mr-2",
-    right: "left-full top-1/2 transform -translate-y-1/2 ml-2",
+    top: "bottom-full left-1/2 -translate-x-1/2 mb-2",
+    bottom: "top-full left-1/2 -translate-x-1/2 mt-2",
+    left: "right-full top-1/2 -translate-y-1/2 mr-2",
+    right: "left-full top-1/2 -translate-y-1/2 ml-2",
   };
 
   const arrowClasses = {
-    top: "top-full left-1/2 transform -translate-x-1/2 border-t-surface-1",
-    bottom: "bottom-full left-1/2 transform -translate-x-1/2 border-b-surface-1",
-    left: "left-full top-1/2 transform -translate-y-1/2 border-l-surface-1",
-    right: "right-full top-1/2 transform -translate-y-1/2 border-r-surface-1",
+    top: "top-full left-1/2 -translate-x-1/2 border-t-white/75 dark:border-t-neutral-800/80",
+    bottom: "bottom-full left-1/2 -translate-x-1/2 border-b-white/75 dark:border-b-neutral-800/80",
+    left: "left-full top-1/2 -translate-y-1/2 border-l-white/75 dark:border-l-neutral-800/80",
+    right: "right-full top-1/2 -translate-y-1/2 border-r-white/75 dark:border-r-neutral-800/80",
   };
 
   return (
@@ -55,7 +55,7 @@ const Tooltip: React.FC<TooltipProps> = ({
       {isVisible && (
         <div
           className={cn(
-            "absolute z-50 px-2 py-1 text-xs tooltip-text bg-surface-1 rounded shadow-lg whitespace-nowrap",
+            "absolute z-50 px-2.5 py-1 text-xs font-medium tooltip-text liquid-glass-pill rounded-[10px] whitespace-nowrap",
             positionClasses[position],
             className
           )}

@@ -304,14 +304,14 @@ const WindowWithoutSideMenu: React.FC<WindowWithoutSideMenuProps> = ({
   return (
     <div
       ref={windowRef}
-      className="window-drop-shadow  rounded-[10px]"
+      className="window-drop-shadow rounded-[18px] overflow-hidden border border-white/55 dark:border-white/15"
       style={{
         width: `${state.windowSize.width}px`,
         height: `${state.windowSize.height}px`,
         transform: state.isMaximized
           ? undefined
           : `translate(${state.position.x}px, ${state.position.y - 37}px)`,
-        overflow: state.isMinimized ? "hidden" : "auto",
+        overflow: "hidden",
         position: "absolute",
         minWidth: `${state.defaultSize.width}px`,
         minHeight: `${state.defaultSize.height}px`,
@@ -327,14 +327,14 @@ const WindowWithoutSideMenu: React.FC<WindowWithoutSideMenuProps> = ({
         }}
       >
         <div
-          className="relative flex items-center bg-primary h-[35px] select-none"
+          className="relative flex items-center bg-primary backdrop-blur-2xl h-[38px] border-b border-black/6 dark:border-white/10 select-none"
           onMouseDown={handleMouseDown}
           style={{ cursor: state.isMaximized ? "default" : "move" }}
         >
           {/* Left Control Buttons */}
-          <div className="flex items-center gap-[8px] pl-[10px]">
+          <div className="flex items-center gap-[8px] pl-[12px]">
             <button
-              className="w-[12px] h-[12px] bg-[#FF6157] rounded-full"
+              className="w-[12px] h-[12px] bg-[#FF6157] rounded-full shadow-[inset_0_1px_1px_rgba(255,255,255,0.45),0_0_0_0.5px_rgba(0,0,0,0.12)] transition-transform hover:scale-110 cursor-pointer"
               onClick={() => {
                 if (app?.callback) {
                   app?.callback("CLOSE_APP");
@@ -344,7 +344,7 @@ const WindowWithoutSideMenu: React.FC<WindowWithoutSideMenuProps> = ({
               style={{ outline: "none", border: "none" }}
             />
             <button
-              className="w-[12px] h-[12px] bg-[#FFC12F] rounded-full"
+              className="w-[12px] h-[12px] bg-[#FFC12F] rounded-full shadow-[inset_0_1px_1px_rgba(255,255,255,0.45),0_0_0_0.5px_rgba(0,0,0,0.12)] transition-transform hover:scale-110 cursor-pointer"
               onClick={() => {
                 dispatch({
                   type: "TOGGLE_MINIMIZE",
@@ -365,7 +365,7 @@ const WindowWithoutSideMenu: React.FC<WindowWithoutSideMenuProps> = ({
             />
             {isResizable && app.windowSize.isAppWindowResizing && (
               <button
-                className="w-[12px] h-[12px] bg-[#2ACB42] rounded-full"
+                className="w-[12px] h-[12px] bg-[#2ACB42] rounded-full shadow-[inset_0_1px_1px_rgba(255,255,255,0.45),0_0_0_0.5px_rgba(0,0,0,0.12)] transition-transform hover:scale-110 cursor-pointer"
                 onClick={() => {
                   // playSound("click");
                   dispatch({
@@ -390,7 +390,7 @@ const WindowWithoutSideMenu: React.FC<WindowWithoutSideMenuProps> = ({
 
           {/* Title */}
           <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-            <Typography variant="p" className="text-neutral-500 text-[15px]">
+            <Typography variant="p" className="text-neutral-600 dark:text-neutral-100 font-medium text-[14px]">
               {app.name}
             </Typography>
           </div>
@@ -398,7 +398,7 @@ const WindowWithoutSideMenu: React.FC<WindowWithoutSideMenuProps> = ({
 
         {!state.isMinimized && (
           <div
-            className="h-full w-full bg-secondary"
+            className="h-full w-full bg-secondary backdrop-blur-2xl"
             style={{
               maxHeight: `${state.windowSize.height - 37}px`,
             }}

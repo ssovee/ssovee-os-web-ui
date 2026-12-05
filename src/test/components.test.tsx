@@ -35,6 +35,13 @@ import WindowWithSideMenu from "../components/WindowWithSideMenu";
 import WindowWithoutSideMenu from "../components/WindowWithoutSideMenu";
 import PluginPlayground from "../components/PluginPlayground";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "../components/Table";
+import {
+  GlassButton,
+  GlassCard,
+  GlassTabs,
+  GlassBadge,
+  GlassSwitch,
+} from "../components/liquid-glass";
 
 describe("component smoke tests", () => {
   const sampleApp = {
@@ -434,5 +441,39 @@ describe("component smoke tests", () => {
 
     expect(screen.getByText(/plugin content/i)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /mood/i })).toBeInTheDocument();
+  });
+
+  it("renders Liquid Glass primitives and handles interactions", async () => {
+    const user = userEvent.setup();
+    const onGlassClick = vi.fn();
+    const onTabChange = vi.fn();
+    const onSwitchChange = vi.fn();
+
+    render(
+      <GlassCard>
+        <GlassBadge>Beta</GlassBadge>
+        <GlassButton onClick={onGlassClick}>Glass Press</GlassButton>
+        <GlassTabs
+          aria-label="Period"
+          value="day"
+          onValueChange={onTabChange}
+          options={[
+            { value: "day", label: "Day" },
+            { value: "week", label: "Week" },
+          ]}
+        />
+        <GlassSwitch label="Frost" checked={false} onChange={onSwitchChange} />
+      </GlassCard>
+    );
+
+    expect(screen.getAllByText(/beta/i).length).toBeGreaterThan(0);
+    await user.click(screen.getByRole("button", { name: /glass press/i }));
+    expect(onGlassClick).toHaveBeenCalledTimes(1);
+
+    await user.click(screen.getByText("Week"));
+    expect(onTabChange).toHaveBeenCalledWith("week");
+
+    await user.click(screen.getByRole("switch", { name: /frost/i }));
+    expect(onSwitchChange).toHaveBeenCalledWith(true);
   });
 });

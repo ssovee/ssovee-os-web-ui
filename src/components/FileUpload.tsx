@@ -7,7 +7,7 @@ export interface FileUploadProps {
   onFileSelect?: (files: File[]) => void;
   accept?: string;
   multiple?: boolean;
-  maxSize?: number; // in bytes
+  maxSize?: number;
   variant?: "default" | "filled" | "outline";
   size?: "sm" | "md" | "lg";
   disabled?: boolean;
@@ -35,10 +35,9 @@ const FileUpload: React.FC<FileUploadProps> = ({
     if (!files) return;
 
     const fileArray = Array.from(files);
-    
-    // Validate file size
+
     if (maxSize) {
-      const validFiles = fileArray.filter(file => file.size <= maxSize);
+      const validFiles = fileArray.filter((file) => file.size <= maxSize);
       if (validFiles.length !== fileArray.length) {
         console.warn("Some files were too large and were skipped");
       }
@@ -78,12 +77,16 @@ const FileUpload: React.FC<FileUploadProps> = ({
     }
   };
 
-      const baseClasses = "transition-all duration-200 focus:outline-none cursor-pointer rounded-[6px]";
-  
+  const baseClasses =
+    "transition-all duration-200 focus:outline-none cursor-pointer rounded-[16px]";
+
   const variantClasses = {
-    default: "bg-primary border border-surface-1 focus:border-brand-color focus:ring-1 focus:ring-brand-color/50",
-    filled: "bg-surface-4 border border-surface-4 focus:border-brand-color focus:ring-1 focus:ring-brand-color/50",
-    outline: "bg-transparent border border-surface-1 focus:border-brand-color focus:ring-1 focus:ring-brand-color/50",
+    default:
+      "liquid-glass-surface focus:border-brand-color focus:ring-2 focus:ring-brand-color/30",
+    filled:
+      "bg-surface-4/85 backdrop-blur-lg border border-white/60 dark:border-white/15 focus:border-brand-color focus:ring-2 focus:ring-brand-color/30",
+    outline:
+      "bg-white/20 dark:bg-white/[0.04] backdrop-blur-md border border-black/15 dark:border-white/20 focus:border-brand-color focus:ring-2 focus:ring-brand-color/30",
   };
 
   const sizeClasses = {
@@ -92,22 +95,14 @@ const FileUpload: React.FC<FileUploadProps> = ({
     lg: "h-32 px-6 text-lg",
   };
 
-  const defaultTextClasses = variant === "default" || variant === "outline"
-    ? "text-neutral-600"
-    : "text-neutral-600";
-
-  const acceptTextClasses = variant === "default" || variant === "outline"
-    ? "text-xs text-neutral-600"
-    : "text-xs text-neutral-600";
-
   const defaultContent = (
     <div className="flex flex-col items-center justify-center h-full text-center">
-      <UploadIcon size={24} className={cn("mb-2", defaultTextClasses)} />
-      <Typography variant="p" className={cn("text-sm", defaultTextClasses)}>
+      <UploadIcon size={24} className="mb-2 text-neutral-500 dark:text-neutral-200" />
+      <Typography variant="p" className="text-sm text-neutral-600 dark:text-neutral-200">
         {dragAndDrop ? "Drag and drop files here" : "Click to upload files"}
       </Typography>
       {accept && (
-        <Typography variant="p" className={cn(acceptTextClasses, "mt-1")}>
+        <Typography variant="p" className="text-xs text-neutral-400 dark:text-neutral-300 mt-1">
           Accepted: {accept}
         </Typography>
       )}
@@ -124,8 +119,8 @@ const FileUpload: React.FC<FileUploadProps> = ({
         baseClasses,
         variantClasses[variant],
         sizeClasses[size],
-        "w-full rounded-[6px] border-2 border-dashed flex items-center justify-center",
-        isDragOver && "border-brand-color bg-brand-color/10",
+        "w-full border-2 border-dashed flex items-center justify-center",
+        isDragOver && "border-brand-color bg-brand-color/15",
         disabled && "opacity-50 cursor-not-allowed",
         className
       )}

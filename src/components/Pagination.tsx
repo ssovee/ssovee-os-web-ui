@@ -70,19 +70,22 @@ const Pagination: React.FC<PaginationProps> = ({
   };
 
   const sizeClasses = {
-    sm: "h-8 px-2 text-sm",
-    md: "h-10 px-3 text-base",
-    lg: "h-12 px-4 text-lg",
+    sm: "h-8 min-w-8 px-2.5 text-sm",
+    md: "h-9 min-w-9 px-3 text-sm",
+    lg: "h-11 min-w-11 px-4 text-base",
   };
 
   const variantClasses = {
-    default: "bg-primary border border-surface-1 hover:bg-surface-3",
-    outline: "bg-transparent border border-surface-1 hover:bg-surface-3",
+    default: "liquid-glass-pill hover:bg-white/75 dark:hover:bg-white/15",
+    outline:
+      "bg-white/20 dark:bg-white/[0.04] backdrop-blur-md border border-black/10 dark:border-white/18 hover:bg-white/45 dark:hover:bg-white/12",
   };
 
   const activeClasses = {
-    default: "bg-brand-color text-neutral-500 border-brand-color",
-    outline: "bg-brand-color text-neutral-500 border-brand-color",
+    default:
+      "bg-brand-color text-white border-white/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_4px_12px_rgba(0,122,255,0.28)]",
+    outline:
+      "bg-brand-color text-white border-brand-color shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_4px_12px_rgba(0,122,255,0.28)]",
   };
 
   const renderPageButton = (page: number | string, index: number) => {
@@ -90,11 +93,7 @@ const Pagination: React.FC<PaginationProps> = ({
       return (
         <span
           key={`ellipsis-${index}`}
-          className={cn(
-            "flex items-center justify-center",
-            sizeClasses[size],
-            "text-neutral-400"
-          )}
+          className={cn("flex items-center justify-center", sizeClasses[size], "text-neutral-400")}
         >
           ...
         </span>
@@ -105,14 +104,14 @@ const Pagination: React.FC<PaginationProps> = ({
 
     return (
       <button
+        type="button"
         key={page}
         onClick={() => handlePageClick(page)}
         className={cn(
-          "flex items-center justify-center font-medium transition-all duration-200 rounded-[6px]",
+          "flex items-center justify-center font-medium transition-all duration-200 rounded-full cursor-pointer",
           sizeClasses[size],
           variantClasses[variant],
-          isActive ? activeClasses[variant] : "text-neutral-400",
-          !isActive && "hover:text-neutral-500"
+          isActive ? activeClasses[variant] : "text-neutral-500 dark:text-neutral-200"
         )}
       >
         {page}
@@ -121,64 +120,65 @@ const Pagination: React.FC<PaginationProps> = ({
   };
 
   return (
-    <div className={cn("flex items-center justify-center gap-1", className)}>
-      {/* First Page */}
+    <div className={cn("flex items-center justify-center gap-1.5", className)}>
       {showFirstLast && currentPage > 1 && (
         <button
+          type="button"
           onClick={() => onPageChange(1)}
           className={cn(
-            "flex items-center justify-center font-medium transition-all duration-200 rounded-[6px]",
+            "flex items-center justify-center font-medium transition-all duration-200 rounded-full cursor-pointer",
             sizeClasses[size],
             variantClasses[variant],
-            "text-neutral-400 hover:text-neutral-500"
+            "text-neutral-500 dark:text-neutral-200"
           )}
         >
           First
         </button>
       )}
 
-      {/* Previous Page */}
       {showPrevNext && currentPage > 1 && (
         <button
+          type="button"
           onClick={() => onPageChange(currentPage - 1)}
+          aria-label="Previous page"
           className={cn(
-            "flex items-center justify-center font-medium transition-all duration-200 rounded-[6px]",
+            "flex items-center justify-center font-medium transition-all duration-200 rounded-full cursor-pointer",
             sizeClasses[size],
             variantClasses[variant],
-            "text-neutral-400 hover:text-neutral-500"
+            "text-neutral-500 dark:text-neutral-200"
           )}
         >
           <CaretLeftIcon size={16} />
         </button>
       )}
 
-      {/* Page Numbers */}
       {getVisiblePages().map((page, index) => renderPageButton(page, index))}
 
-      {/* Next Page */}
       {showPrevNext && currentPage < totalPages && (
         <button
+          type="button"
           onClick={() => onPageChange(currentPage + 1)}
+          aria-label="Next page"
           className={cn(
-            "flex items-center justify-center font-medium transition-all duration-200 rounded-[6px]",
+            "flex items-center justify-center font-medium transition-all duration-200 rounded-full cursor-pointer",
             sizeClasses[size],
             variantClasses[variant],
-            "text-neutral-400 hover:text-neutral-500"
+            "text-neutral-500 dark:text-neutral-200"
           )}
         >
           <CaretRightIcon size={16} />
         </button>
       )}
 
-      {/* Last Page */}
       {showFirstLast && currentPage < totalPages && (
         <button
+          type="button"
           onClick={() => onPageChange(totalPages)}
           className={cn(
-            "flex items-center justify-center font-medium transition-all duration-200 rounded-[6px]",
+            "flex items-center justify-center font-medium transition-all duration-200 rounded-full cursor-pointer",
             sizeClasses[size],
             variantClasses[variant],
-            "text-neutral-400 hover:text-neutral-500"
+            "text-neutral-500 dark:text-neutral-200"
           )}
         >
           Last
